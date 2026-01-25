@@ -9,7 +9,7 @@ pipeline {
         stage('Test') {
             steps {
                 // Use pip3 and run pytest through python3 for better compatibility
-                sh 'pip3 install pytest'
+                sh 'python3 -m pip install --user pytest'
                 sh 'python3 -m pytest test_calculator.py'
             }
         }
