@@ -8,15 +8,16 @@ pipeline {
         }
         stage('Test') {
             steps {
-                // Install pytest if not present, then run tests
-                sh 'pip install pytest'
-                sh 'pytest test_calculator.py'
+                // Use pip3 and run pytest through python3 for better compatibility
+                sh 'pip3 install pytest'
+                sh 'python3 -m pytest test_calculator.py'
             }
         }
         stage('Package') {
             steps {
-                sh 'python -m pip install --upgrade build'
-                sh 'python -m build'
+                // Use python3 and ensure build is installed
+                sh 'python3 -m pip install --upgrade build'
+                sh 'python3 -m build'
             }
         }
     }
